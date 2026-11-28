@@ -1,0 +1,10 @@
+# The Infisical example env carries the public self-host example keys from the
+# Infisical documentation. They are placeholders, and the README says to replace them.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public example keys in the Infisical env example"
+paths = [
+  '''^infisical/\.env\.example$''',
+]

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Docker Compose, PostgreSQL 19, pgvector, PostGIS 3, pgAdmin 9.
 
-**Spec:** `docs/superpowers/specs/2026-11-25-postgresql-variants-design.md`
+**Spec:** `docs/specs/2026-11-25-postgresql-variants-design.md`
 
 ## Global Constraints
 
@@ -33,10 +33,12 @@
 ### Task 1: Base stack on PostgreSQL 19
 
 **Files:**
+
 - Modify: `postgresql/compose.yaml`
 - Test: `<scratchpad>/smoke.sh` (not part of the repo)
 
 **Interfaces:**
+
 - Produces: `smoke.sh <stack-dir> <base|vector|postgis>`, exit 0 when every assertion holds. Tasks 2 and 3 reuse it.
 
 - [ ] **Step 1: Write `smoke.sh`.** Env `POSTGRES_USER=smoke`, `POSTGRES_PASSWORD=smoke`, `POSTGRES_DB=smokedb`, project `dctest-<variant>`, `down -v` on exit. After `up -d --build --wait postgres`, query over TCP and assert:
@@ -55,9 +57,11 @@
 ### Task 2: pgvector stack
 
 **Files:**
+
 - Create: `postgresql/pgvector/compose.yaml`, `postgresql/pgvector/.env.example`, `postgresql/pgvector/initdb/01-extensions.sql`
 
 **Interfaces:**
+
 - Consumes: `smoke.sh`. Project name `postgresql-pgvector`. Init scripts mount at `/docker-entrypoint-initdb.d:ro`.
 
 - [ ] **Step 1: Run `smoke.sh postgresql/pgvector vector`.** Expected: FAIL, no compose file.
@@ -67,9 +71,11 @@
 ### Task 3: PostGIS stack
 
 **Files:**
+
 - Create: `postgresql/postgis/Dockerfile`, `postgresql/postgis/compose.yaml`, `postgresql/postgis/.env.example`, `postgresql/postgis/initdb/01-extensions.sql`
 
 **Interfaces:**
+
 - Consumes: `smoke.sh`. Project name `postgresql-postgis`, image `docker-catalog/postgis:19`, `build: .`.
 
 - [ ] **Step 1: Run `smoke.sh postgresql/postgis postgis`.** Expected: FAIL, no compose file.
@@ -79,6 +85,7 @@
 ### Task 4: Cleanup, docs, whole-catalog check
 
 **Files:**
+
 - Delete: `postgresql/postgres/` (untracked; copy to scratchpad first)
 - Modify: `README.md`
 
@@ -90,14 +97,14 @@
 
 ## Usage report
 
-| Role | Task | Model | Tokens | Tool uses | Duration | Fix rounds |
-| --- | --- | --- | --- | --- | --- | --- |
-| Implementation (inline) | 1 Base on PG 19 | Sonnet 5.5 (session) | not measured | - | - | 0 |
-| Implementation (inline) | 2 pgvector | Sonnet 5.5 (session) | not measured | - | - | 0 |
-| Implementation (inline) | 3 PostGIS | Sonnet 5.5 (session) | not measured | - | - | 0 |
-| Implementation (inline) | 4 Cleanup, README, checks | Sonnet 5.5 (session) | not measured | - | - | 0 |
-| Review | Whole change | opus | 123,100 | 35 | 10m22s | 1 |
-| **Total (dispatched)** | | | **123,100** | **35** | **10m22s** | **1** |
+| Role                    | Task                      | Model                | Tokens       | Tool uses | Duration   | Fix rounds |
+| ----------------------- | ------------------------- | -------------------- | ------------ | --------- | ---------- | ---------- |
+| Implementation (inline) | 1 Base on PG 19           | Sonnet 5.5 (session) | not measured | -         | -          | 0          |
+| Implementation (inline) | 2 pgvector                | Sonnet 5.5 (session) | not measured | -         | -          | 0          |
+| Implementation (inline) | 3 PostGIS                 | Sonnet 5.5 (session) | not measured | -         | -          | 0          |
+| Implementation (inline) | 4 Cleanup, README, checks | Sonnet 5.5 (session) | not measured | -         | -          | 0          |
+| Review                  | Whole change              | opus                 | 123,100      | 35        | 10m22s     | 1          |
+| **Total (dispatched)**  |                           |                      | **123,100**  | **35**    | **10m22s** | **1**      |
 
 - Fix round (README recovery steps): root cause was the implementer's wording, never executed before review.
 - Task 4 in-task correction: plan defect, the expected startup error was assumed, not observed.

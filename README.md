@@ -4,7 +4,7 @@
 
 Self-contained Compose stacks for local databases, queues, identity, observability, and AWS emulation.
 
-[Usage](#usage) • [Catalog](#catalog) • [Conventions](#conventions) • [Troubleshooting](#troubleshooting)
+[Usage](#usage) • [Catalog](#catalog) • [Conventions](#conventions) • [Troubleshooting](#troubleshooting) • [Contributing](#contributing)
 
 </div>
 
@@ -36,44 +36,44 @@ docker compose --profile admin up -d
 
 Run one stack at a time. Several of them publish the same host ports (`5432`, `8080`, `9000`, `16686`).
 
-Check every file the way CI does:
+Check every file the way CI does (`make help` lists the other targets):
 
 ```bash
-bash scripts/validate.sh
+make validate   # or: bash scripts/validate.sh
 ```
 
 ## Catalog
 
-| Directory | Services | Open | Notes |
-| --- | --- | --- | --- |
-| [`aws-emulator`](aws-emulator) | AWS Emulator | `https://127.0.0.1:9297` | AWS APIs, S3 included. Builds a local image. State is lost on restart. See [AWS Emulator](#aws-emulator) |
-| [`chartmuseum`](chartmuseum) | ChartMuseum | [localhost:8080](http://localhost:8080) | Local Helm chart storage |
-| [`clickhouse`](clickhouse) | ClickHouse | [localhost:8123](http://localhost:8123) | Native protocol on `9000`. `--profile cloki` adds a log sink on `3101` |
-| [`grafana`](grafana) | Grafana | [localhost:3000](http://localhost:3000) | `admin` / `admin` |
-| [`infisical`](infisical) | Infisical, Postgres, Redis | [localhost:8080](http://localhost:8080) | Replace the example encryption keys in `.env` |
-| [`jaeger`](jaeger) | Jaeger all-in-one | [localhost:16686](http://localhost:16686) | OTLP on `4317` and `4318` |
-| [`jaeger/cassandra`](jaeger/cassandra) | Jaeger 1.53, Cassandra, HotROD | [localhost:16686](http://localhost:16686) | Pinned legacy collector. HotROD on `8080` |
-| [`kafka`](kafka) | Kafka KRaft, Karapace | `localhost:9092` | Schema registry on [localhost:8081](http://localhost:8081). Host clients must use `localhost`, not the container DNS name |
-| [`keycloak`](keycloak) | Keycloak, Postgres | [localhost:8080](http://localhost:8080) | `admin` / `admin`. Dev mode |
-| [`mariadb`](mariadb) | MariaDB | `localhost:3306` | `app` / `app`. `--profile admin` adds phpMyAdmin on `8081` |
-| [`mautic`](mautic) | Mautic, MariaDB | [localhost:8080](http://localhost:8080) | Database user `mautic` / `mautic` |
-| [`minio`](minio) | MinIO | [localhost:9001](http://localhost:9001) | API on `9000`. `minio` / `minio123` |
-| [`mongodb`](mongodb) | MongoDB | `localhost:27017` | `mongo` / `mongo`, database `app` |
-| [`moodle`](moodle) | Moodle, MariaDB | [localhost:8080](http://localhost:8080) | Images from `bitnamilegacy`. HTTPS on `8443` |
-| [`n8n`](n8n) | n8n | [localhost:5678](http://localhost:5678) | `--profile mcp` mounts `./kube` into a Kubernetes MCP server |
-| [`nats`](nats) | NATS JetStream | `localhost:4222` | Monitoring on [localhost:8222](http://localhost:8222) |
-| [`observability`](observability) | Prometheus, Grafana, Loki, Promtail, cAdvisor, node-exporter, Jaeger | [Grafana :3000](http://localhost:3000) | Also Prometheus `9090`, Loki `3100`, Jaeger `16686`, cAdvisor `8081` |
-| [`otel`](otel) | OpenTelemetry Collector, Jaeger | [localhost:16686](http://localhost:16686) | Send OTLP to `4318` (HTTP) or `4317` (gRPC) |
-| [`portainer`](portainer) | Portainer CE | [localhost:9443](https://localhost:9443) | HTTP fallback on `9000`. Mounts the Docker socket |
-| [`postgresql`](postgresql) | Postgres 19 | `localhost:5432` | `app` / `app`. `uuidv7()` is built in. `--profile admin` adds pgAdmin on `5050` |
-| [`postgresql/pgvector`](postgresql/pgvector) | Postgres 19, pgvector | `localhost:5432` | Same login, `uuidv7()`, and `admin` profile. Creates `vector` in `POSTGRES_DB` |
-| [`postgresql/postgis`](postgresql/postgis) | Postgres 19, PostGIS 3 | `localhost:5432` | Same login, `uuidv7()`, and `admin` profile. Creates `postgis` in `POSTGRES_DB`. Builds a local image |
-| [`rabbitmq`](rabbitmq) | RabbitMQ, management, STOMP | [localhost:15672](http://localhost:15672) | `rabbit` / `rabbit`. AMQP `5672`, STOMP `61613` |
-| [`redis`](redis) | Redis 7 | `localhost:6379` | No password unless `REDIS_PASSWORD` is set. AOF enabled. `--profile admin` adds Redis Insight on [localhost:5540](http://localhost:5540) |
-| [`sonarqube`](sonarqube) | SonarQube, Postgres | [localhost:9000](http://localhost:9000) | First login `admin` / `admin`, then SonarQube asks for a new password |
-| [`sqlserver`](sqlserver) | SQL Server 2022 Developer | `localhost:1433` | `sa` / `SqlServer@123` |
-| [`temporal`](temporal) | Temporal, UI, Postgres | [localhost:8080](http://localhost:8080) | Frontend on `7233`. Database `temporal` / `temporal` |
-| [`wordpress`](wordpress) | WordPress, MariaDB | [localhost:8080](http://localhost:8080) | Database user `wordpress` / `wordpress` |
+| Directory                                    | Services                                                             | Open                                      | Notes                                                                                                                                    |
+| -------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [`aws-emulator`](aws-emulator)               | AWS Emulator                                                         | `https://127.0.0.1:9297`                  | AWS APIs, S3 included. Builds a local image. State is lost on restart. See [AWS Emulator](#aws-emulator)                                 |
+| [`chartmuseum`](chartmuseum)                 | ChartMuseum                                                          | [localhost:8080](http://localhost:8080)   | Local Helm chart storage                                                                                                                 |
+| [`clickhouse`](clickhouse)                   | ClickHouse                                                           | [localhost:8123](http://localhost:8123)   | Native protocol on `9000`. `--profile cloki` adds a log sink on `3101`                                                                   |
+| [`grafana`](grafana)                         | Grafana                                                              | [localhost:3000](http://localhost:3000)   | `admin` / `admin`                                                                                                                        |
+| [`infisical`](infisical)                     | Infisical, Postgres, Redis                                           | [localhost:8080](http://localhost:8080)   | Replace the example encryption keys in `.env`                                                                                            |
+| [`jaeger`](jaeger)                           | Jaeger all-in-one                                                    | [localhost:16686](http://localhost:16686) | OTLP on `4317` and `4318`                                                                                                                |
+| [`jaeger/cassandra`](jaeger/cassandra)       | Jaeger 1.53, Cassandra, HotROD                                       | [localhost:16686](http://localhost:16686) | Pinned legacy collector. HotROD on `8080`                                                                                                |
+| [`kafka`](kafka)                             | Kafka KRaft, Karapace                                                | `localhost:9092`                          | Schema registry on [localhost:8081](http://localhost:8081). Host clients must use `localhost`, not the container DNS name                |
+| [`keycloak`](keycloak)                       | Keycloak, Postgres                                                   | [localhost:8080](http://localhost:8080)   | `admin` / `admin`. Dev mode                                                                                                              |
+| [`mariadb`](mariadb)                         | MariaDB                                                              | `localhost:3306`                          | `app` / `app`. `--profile admin` adds phpMyAdmin on `8081`                                                                               |
+| [`mautic`](mautic)                           | Mautic, MariaDB                                                      | [localhost:8080](http://localhost:8080)   | Database user `mautic` / `mautic`                                                                                                        |
+| [`minio`](minio)                             | MinIO                                                                | [localhost:9001](http://localhost:9001)   | API on `9000`. `minio` / `minio123`                                                                                                      |
+| [`mongodb`](mongodb)                         | MongoDB                                                              | `localhost:27017`                         | `mongo` / `mongo`, database `app`                                                                                                        |
+| [`moodle`](moodle)                           | Moodle, MariaDB                                                      | [localhost:8080](http://localhost:8080)   | Images from `bitnamilegacy`. HTTPS on `8443`                                                                                             |
+| [`n8n`](n8n)                                 | n8n                                                                  | [localhost:5678](http://localhost:5678)   | `--profile mcp` mounts `./kube` into a Kubernetes MCP server                                                                             |
+| [`nats`](nats)                               | NATS JetStream                                                       | `localhost:4222`                          | Monitoring on [localhost:8222](http://localhost:8222)                                                                                    |
+| [`observability`](observability)             | Prometheus, Grafana, Loki, Promtail, cAdvisor, node-exporter, Jaeger | [Grafana :3000](http://localhost:3000)    | Also Prometheus `9090`, Loki `3100`, Jaeger `16686`, cAdvisor `8081`                                                                     |
+| [`otel`](otel)                               | OpenTelemetry Collector, Jaeger                                      | [localhost:16686](http://localhost:16686) | Send OTLP to `4318` (HTTP) or `4317` (gRPC)                                                                                              |
+| [`portainer`](portainer)                     | Portainer CE                                                         | [localhost:9443](https://localhost:9443)  | HTTP fallback on `9000`. Mounts the Docker socket                                                                                        |
+| [`postgresql`](postgresql)                   | Postgres 19                                                          | `localhost:5432`                          | `app` / `app`. `uuidv7()` is built in. `--profile admin` adds pgAdmin on `5050`                                                          |
+| [`postgresql/pgvector`](postgresql/pgvector) | Postgres 19, pgvector                                                | `localhost:5432`                          | Same login, `uuidv7()`, and `admin` profile. Creates `vector` in `POSTGRES_DB`                                                           |
+| [`postgresql/postgis`](postgresql/postgis)   | Postgres 19, PostGIS 3                                               | `localhost:5432`                          | Same login, `uuidv7()`, and `admin` profile. Creates `postgis` in `POSTGRES_DB`. Builds a local image                                    |
+| [`rabbitmq`](rabbitmq)                       | RabbitMQ, management, STOMP                                          | [localhost:15672](http://localhost:15672) | `rabbit` / `rabbit`. AMQP `5672`, STOMP `61613`                                                                                          |
+| [`redis`](redis)                             | Redis 7                                                              | `localhost:6379`                          | No password unless `REDIS_PASSWORD` is set. AOF enabled. `--profile admin` adds Redis Insight on [localhost:5540](http://localhost:5540) |
+| [`sonarqube`](sonarqube)                     | SonarQube, Postgres                                                  | [localhost:9000](http://localhost:9000)   | First login `admin` / `admin`, then SonarQube asks for a new password                                                                    |
+| [`sqlserver`](sqlserver)                     | SQL Server 2022 Developer                                            | `localhost:1433`                          | `sa` / `SqlServer@123`                                                                                                                   |
+| [`temporal`](temporal)                       | Temporal, UI, Postgres                                               | [localhost:8080](http://localhost:8080)   | Frontend on `7233`. Database `temporal` / `temporal`                                                                                     |
+| [`wordpress`](wordpress)                     | WordPress, MariaDB                                                   | [localhost:8080](http://localhost:8080)   | Database user `wordpress` / `wordpress`                                                                                                  |
 
 ## AWS Emulator
 
@@ -90,11 +90,11 @@ If you set `EMULATOR_HOME`, create `.aws/emulator` under that directory instead.
 
 `env.sh` (bash or zsh) points the AWS CLI and SDKs at the emulator, keeps `127.0.0.1` and `localhost` out of any proxy, and removes real credentials and endpoint overrides from that shell. With a `.env` file, it reads the port and directory through `docker compose config --environment`, which needs Compose 2.27.2 or newer. Start your application the same way, for example `( . /path/to/aws-emulator/env.sh && npm run dev )`. Without it, your code talks to real AWS. Code that sets its own endpoint or credentials overrides these variables. SDKs that do not read `AWS_ENDPOINT_URL`, such as Java 1.x, Go v1, JavaScript v2, and old releases of the current ones, cannot use the emulator this way: they call real AWS, which rejects the emulator keys.
 
-| Client | Certificate |
-| --- | --- |
-| AWS CLI, Python (boto3), Go, Node.js | Set by `env.sh` |
-| Rust, .NET | Add `SSL_CERT_FILE="$AWS_CA_BUNDLE"` to the command |
-| Java 2.x | Point `JAVA_TOOL_OPTIONS` at the `truststore.p12` next to `ca.pem`; see [Pointing your AWS SDK at AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/point-sdk-to-emulator.html) |
+| Client                               | Certificate                                                                                                                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AWS CLI, Python (boto3), Go, Node.js | Set by `env.sh`                                                                                                                                                                                   |
+| Rust, .NET                           | Add `SSL_CERT_FILE="$AWS_CA_BUNDLE"` to the command                                                                                                                                               |
+| Java 2.x                             | Point `JAVA_TOOL_OPTIONS` at the `truststore.p12` next to `ca.pem`; see [Pointing your AWS SDK at AWS Emulator](https://docs.aws.amazon.com/emulator/latest/userguide/point-sdk-to-emulator.html) |
 
 Keep `127.0.0.1` in the endpoint: with `localhost`, some SDKs put the bucket name in the host name, which the emulator rejects.
 
@@ -168,3 +168,13 @@ During the import, errors saying that your user's role and database already exis
 
 > [!WARNING]
 > `scripts/prune-docker.sh` deletes every container, image, network, and volume on the local Docker daemon, including projects that are not part of this catalog. It asks you to type `prune` before it does anything.
+
+## Contributing
+
+New stacks and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the stack conventions, branches, Conventional Commits and the checks to run, and follow the [Code of Conduct](CODE_OF_CONDUCT.md). CI parses every compose file, checks formatting and scans for secrets on each pull request, and Dependabot proposes image and action updates weekly.
+
+Report vulnerabilities privately, as [SECURITY.md](SECURITY.md) describes.
+
+## License
+
+[MIT](LICENSE)

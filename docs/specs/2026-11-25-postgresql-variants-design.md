@@ -39,11 +39,11 @@ Make it easy to pick a plain Postgres, a pgvector one, or a PostGIS one from the
 
 ## Decided how
 
-| Variant | Image |
-| --- | --- |
-| `postgresql/` | `postgres:19-trixie` |
-| `postgresql/pgvector/` | `pgvector/pgvector:pg19-trixie`, creates `vector` on first init |
-| `postgresql/postgis/` | local build: `postgres:19-trixie` + `postgresql-19-postgis-3`, creates `postgis` on first init |
+| Variant                | Image                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------------- |
+| `postgresql/`          | `postgres:19-trixie`                                                                           |
+| `postgresql/pgvector/` | `pgvector/pgvector:pg19-trixie`, creates `vector` on first init                                |
+| `postgresql/postgis/`  | local build: `postgres:19-trixie` + `postgresql-19-postgis-3`, creates `postgis` on first init |
 
 - Debian trixie in all three (the base leaves Alpine).
 - `pg_stat_statements` preloaded through a command flag in all three.

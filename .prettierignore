@@ -1,0 +1,4 @@
+# Compose files keep their one-line exec arrays; `scripts/validate.sh` checks them with `docker compose config`.
+**/compose.yaml
+# Local files that git ignores outside the root .gitignore, which is all Prettier reads
+.superpowers/
