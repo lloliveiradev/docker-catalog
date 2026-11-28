@@ -2,7 +2,7 @@ name: otel
 
 services:
   jaeger:
-    image: jaegertracing/all-in-one:1.57
+    image: jaegertracing/all-in-one:1.60
     restart: unless-stopped
     environment:
       COLLECTOR_ZIPKIN_HOST_PORT: ":9411"
@@ -13,7 +13,7 @@ services:
       - "9411:9411"
 
   collector:
-    image: otel/opentelemetry-collector-contrib:0.102.1
+    image: otel/opentelemetry-collector-contrib:0.166.0
     restart: unless-stopped
     command: ["--config=/etc/otel-collector-config.yaml"]
     volumes:

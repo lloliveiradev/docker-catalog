@@ -2,7 +2,7 @@ name: portainer
 
 services:
   portainer:
-    image: portainer/portainer-ce:2.21.5
+    image: portainer/portainer-ce:2.45.4
     restart: unless-stopped
     command: -H unix:///var/run/docker.sock
     ports:
