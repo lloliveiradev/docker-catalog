@@ -8,7 +8,7 @@
 
 **Tech Stack:** Docker Compose, Amazon Linux 2023, AWS Emulator, bash/zsh.
 
-**Spec:** `docs/superpowers/specs/2026-11-25-aws-emulator-design.md`
+**Spec:** `docs/specs/2026-11-25-aws-emulator-design.md`
 
 ## Global Constraints
 
@@ -31,9 +31,11 @@
 ### Task 1: The stack
 
 **Files:**
+
 - Create: `aws-emulator/Dockerfile`, `aws-emulator/compose.yaml`, `aws-emulator/.env.example`
 
 **Interfaces:**
+
 - Produces: service `aws-emulator`; files `config`, `emulator_credentials`, `ca.pem` in `$EMULATOR_HOME/.aws/emulator/$EMULATOR_PORT/`.
 
 - [ ] **Step 1: Write `stack.sh`.** Assert: `up -d --build --wait` succeeds; published addresses are all `127.0.0.1` for 9297 and 9298-9317; the log says telemetry is disabled; root filesystem read-only; memory 2 GiB; the three files exist on the host; after `down` they are gone; a Dockerfile copy with a wrong fingerprint fails to build.
@@ -44,9 +46,11 @@
 ### Task 2: `env.sh`
 
 **Files:**
+
 - Create: `aws-emulator/env.sh`
 
 **Interfaces:**
+
 - Consumes: the files and variables of Task 1.
 - Produces: `. aws-emulator/env.sh` exports `AWS_ENDPOINT_URL`, `AWS_CONFIG_FILE`, `AWS_SHARED_CREDENTIALS_FILE`, `AWS_CA_BUNDLE`, `NODE_EXTRA_CA_CERTS`, region `us-east-1`; returns 1 when the credentials file is missing.
 
@@ -58,6 +62,7 @@
 ### Task 3: S3 through real clients
 
 **Files:**
+
 - Test only: `s3.sh` plus boto3 and AWS SDK for JavaScript clients installed in the scratchpad.
 
 - [ ] **Step 1: Write and run `s3.sh`** against the stack through `env.sh`: multipart upload round trip, list with pagination, copy, delete, metadata and content type, ranged read, versioning, presigned PUT and GET, CORS preflight, boto3 and Node round trips without endpoint or certificate settings in code. Expected: each line reports `ok`, or the failure is recorded as a limit.
@@ -65,6 +70,7 @@
 ### Task 4: README and whole-catalog check
 
 **Files:**
+
 - Modify: `README.md`
 
 - [ ] **Step 1: Add** the catalog row, a usage section, the Dockerfile convention and troubleshooting entries for what Tasks 1-3 showed.
@@ -72,13 +78,13 @@
 
 ## Usage report
 
-| Role | Task | Model | Tokens | Tool uses | Duration | Fix rounds |
-| --- | --- | --- | --- | --- | --- | --- |
-| Implementation (inline) | 1 Stack | Sonnet 5.5 (session) | not measured | - | - | 0 |
-| Implementation (inline) | 2 env.sh | Sonnet 5.5 (session) | not measured | - | - | 0 |
-| Implementation (inline) | 3 S3 clients | Sonnet 5.5 (session) | not measured | - | - | 0 |
-| Implementation (inline) | 4 README | Sonnet 5.5 (session) | not measured | - | - | 0 |
-| Review | Whole change | opus | 164,994 | 59 | 15m04s | 1 |
-| **Total (dispatched)** | | | **164,994** | **59** | **15m04s** | **1** |
+| Role                    | Task         | Model                | Tokens       | Tool uses | Duration   | Fix rounds |
+| ----------------------- | ------------ | -------------------- | ------------ | --------- | ---------- | ---------- |
+| Implementation (inline) | 1 Stack      | Sonnet 5.5 (session) | not measured | -         | -          | 0          |
+| Implementation (inline) | 2 env.sh     | Sonnet 5.5 (session) | not measured | -         | -          | 0          |
+| Implementation (inline) | 3 S3 clients | Sonnet 5.5 (session) | not measured | -         | -          | 0          |
+| Implementation (inline) | 4 README     | Sonnet 5.5 (session) | not measured | -         | -          | 0          |
+| Review                  | Whole change | opus                 | 164,994      | 59        | 15m04s     | 1          |
+| **Total (dispatched)**  |              |                      | **164,994**  | **59**    | **15m04s** | **1**      |
 
 - Fix round (env.sh safety): root cause was a brief gap. Review Focus covered current credential variables only, with no case for executing the script, stale files or shell hooks.
