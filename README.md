@@ -4,7 +4,7 @@
 
 Self-contained Compose stacks for local databases, queues, identity, observability, and AWS emulation.
 
-[Usage](#usage) • [Catalog](#catalog) • [Conventions](#conventions) • [Troubleshooting](#troubleshooting)
+[Usage](#usage) • [Catalog](#catalog) • [Conventions](#conventions) • [Troubleshooting](#troubleshooting) • [Contributing](#contributing)
 
 </div>
 
@@ -36,10 +36,10 @@ docker compose --profile admin up -d
 
 Run one stack at a time. Several of them publish the same host ports (`5432`, `8080`, `9000`, `16686`).
 
-Check every file the way CI does:
+Check every file the way CI does (`make help` lists the other targets):
 
 ```bash
-bash scripts/validate.sh
+make validate   # or: bash scripts/validate.sh
 ```
 
 ## Catalog
@@ -168,3 +168,13 @@ During the import, errors saying that your user's role and database already exis
 
 > [!WARNING]
 > `scripts/prune-docker.sh` deletes every container, image, network, and volume on the local Docker daemon, including projects that are not part of this catalog. It asks you to type `prune` before it does anything.
+
+## Contributing
+
+New stacks and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the stack conventions, branches, Conventional Commits and the checks to run, and follow the [Code of Conduct](CODE_OF_CONDUCT.md). CI parses every compose file, checks formatting and scans for secrets on each pull request, and Dependabot proposes image and action updates weekly.
+
+Report vulnerabilities privately, as [SECURITY.md](SECURITY.md) describes.
+
+## License
+
+[MIT](LICENSE)

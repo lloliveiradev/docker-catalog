@@ -1,0 +1,20 @@
+name: Stack request
+description: Propose a new stack or a change to an existing one
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you need
+      description: The service or change, and what you want to use it for locally.
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: Image
+      description: The official image and tag, its licence, and the architectures it publishes (amd64, arm64).
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

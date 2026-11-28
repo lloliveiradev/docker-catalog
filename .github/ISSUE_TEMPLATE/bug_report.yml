@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a stack that does not start, a broken healthcheck or a wrong default
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security vulnerabilities do not belong in a public issue. Use **Report a vulnerability** on the Security tab (see SECURITY.md).
+  - type: input
+    id: stack
+    attributes:
+      label: Stack
+      description: The directory, for example `postgresql/pgvector`.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Commands you ran, including profiles and any `.env` change.
+      placeholder: |
+        1. cd ...
+        2. docker compose up -d
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+      description: Include the output of `docker compose ps` and the relevant `docker compose logs`.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and CPU architecture, `docker version`, `docker compose version`, commit hash.
