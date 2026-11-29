@@ -2,7 +2,7 @@ name: moodle
 
 services:
   mariadb:
-    image: bitnamilegacy/mariadb:11.4
+    image: bitnamilegacy/mariadb:11.8
     restart: unless-stopped
     environment:
       MARIADB_USER: bn_moodle

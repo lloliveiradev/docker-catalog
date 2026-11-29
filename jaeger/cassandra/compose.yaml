@@ -13,14 +13,14 @@ services:
       start_period: 40s
 
   cassandra-schema:
-    image: jaegertracing/jaeger-cassandra-schema:1.53
+    image: jaegertracing/jaeger-cassandra-schema:1.60
     depends_on:
       cassandra:
         condition: service_healthy
     restart: "no"
 
   jaeger-collector:
-    image: jaegertracing/jaeger-collector:1.53
+    image: jaegertracing/jaeger-collector:1.60
     restart: on-failure
     command:
       - "--cassandra.keyspace=jaeger_v1_dc1"
@@ -39,7 +39,7 @@ services:
         condition: service_completed_successfully
 
   jaeger-query:
-    image: jaegertracing/jaeger-query:1.53
+    image: jaegertracing/jaeger-query:1.60
     restart: on-failure
     command: ["--cassandra.keyspace=jaeger_v1_dc1", "--cassandra.servers=cassandra"]
     ports:
@@ -50,7 +50,7 @@ services:
         condition: service_completed_successfully
 
   jaeger-agent:
-    image: jaegertracing/jaeger-agent:1.53
+    image: jaegertracing/jaeger-agent:1.60
     restart: on-failure
     command: ["--reporter.grpc.host-port=jaeger-collector:14250"]
     ports:
@@ -62,7 +62,7 @@ services:
       - jaeger-collector
 
   hotrod:
-    image: jaegertracing/example-hotrod:1.53
+    image: jaegertracing/example-hotrod:1.60
     command: ["-m", "prometheus", "all"]
     environment:
       JAEGER_AGENT_HOST: jaeger-agent

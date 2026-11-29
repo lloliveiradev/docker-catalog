@@ -17,7 +17,7 @@ services:
       retries: 12
 
   temporal:
-    image: temporalio/auto-setup:1.25.1
+    image: temporalio/auto-setup:1.29.3
     restart: unless-stopped
     environment:
       DB: postgres12
@@ -32,7 +32,7 @@ services:
         condition: service_healthy
 
   temporal-ui:
-    image: temporalio/ui:2.31.2
+    image: temporalio/ui:2.58.1
     restart: unless-stopped
     environment:
       TEMPORAL_ADDRESS: temporal:7233
