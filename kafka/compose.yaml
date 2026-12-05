@@ -2,7 +2,7 @@ name: kafka
 
 services:
   kafka:
-    image: apache/kafka:3.9.0
+    image: apache/kafka:4.3.1
     restart: unless-stopped
     ports:
       # Host clients use localhost:${KAFKA_PORT}. In-network clients use kafka:9092.
