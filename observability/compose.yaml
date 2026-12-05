@@ -31,7 +31,7 @@ services:
       - loki
 
   loki:
-    image: grafana/loki:3.7.10
+    image: grafana/loki:3.7.11
     restart: unless-stopped
     command: -config.file=/etc/loki/loki-config.yaml
     ports:
