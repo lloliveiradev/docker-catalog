@@ -32,7 +32,7 @@ services:
         condition: service_healthy
 
   temporal-ui:
-    image: temporalio/ui:2.58.1
+    image: temporalio/ui:2.60.0
     restart: unless-stopped
     environment:
       TEMPORAL_ADDRESS: temporal:7233
