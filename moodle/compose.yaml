@@ -21,7 +21,7 @@ services:
       start_period: 30s
 
   moodle:
-    image: bitnamilegacy/moodle:4.5
+    image: bitnamilegacy/moodle:5.0
     restart: unless-stopped
     environment:
       MOODLE_DATABASE_HOST: mariadb
