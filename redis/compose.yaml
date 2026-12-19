@@ -21,7 +21,7 @@ services:
       retries: 12
 
   redis-ui:
-    image: redis/redisinsight:3.10
+    image: redis/redisinsight:3.12
     profiles: ["admin"]
     restart: unless-stopped
     environment:
