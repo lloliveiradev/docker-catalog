@@ -2,7 +2,7 @@ name: mongodb
 
 services:
   mongodb:
-    image: mongo:7
+    image: mongo:9
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-mongo}
